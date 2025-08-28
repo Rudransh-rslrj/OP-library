@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link
+    href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+    rel="stylesheet"
+/>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div id="availableBooks" class="nO"> <h3>Available Books</h3> </div>
+        <div id ="remove" class="nO"><h3>Remove</h3></div>
+        <div id = "openPopup" class="nO"><h3>Add</h3></div>
+
+        <div id="editButton" class="nO"><h3>Edit</h3></div>
+    </aside>
+
+    <main>
+        <div id="upperBar">
+            <div id="searchButton"><input type="text" id="searchbook" placeholder="Book Name"><button id="search"><i class="ri-search-eye-line"></i></button></div>
+        </div>
+        <div id="content">
+
+            <div id="popup" class="popup">
+                <div class="popup-content">
+                    <span id="closePopup" class="close">&times;</span>
+                    <h2 id="write">Add a New Book</h2>
+                    <input type="text" id="bookName" placeholder="Book Name">
+                    <input type="text" id="writerName" placeholder="Writer's Name">
+                    <textarea id="description" placeholder="Description"></textarea>
+                    <button id="submitBook">Submit</button>
+                </div>
+            </div>
+
+            <div id="Bookslist">
+
+            </div>
+        </div>
+  
+    </main>
+    <script src="script.js"></script>
+
+</body>
+</html>
