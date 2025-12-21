@@ -59,6 +59,14 @@ closePopupBtn.addEventListener("click", () => {
 const AvailableBooks = document.getElementById("availableBooks");
 const booksList = document.getElementById("Bookslist");
 
+const bookDesc = document.getElementById("bookDesc");
+const closeBookDesc = document.getElementById("closeBookDesc");
+
+const descTitle = document.getElementById("descTitle");
+const descAuthor = document.getElementById("descAuthor");
+const descText = document.getElementById("descText");
+
+
 AvailableBooks.addEventListener("click", () => {
   booksList.querySelectorAll(".bookcontainer").forEach(el => el.remove());
 
@@ -70,12 +78,26 @@ AvailableBooks.addEventListener("click", () => {
 
     let icondiv = document.createElement("div");
     icondiv.className = "tiview";
-    newdiv.appendChild(icondiv);
+    icondiv.innerHTML = `<i class="ri-timeline-view desc-icon"></i>`;
 
+    icondiv.querySelector(".desc-icon").addEventListener("click", (e) => {
+      e.stopPropagation();
+
+      descTitle.textContent = BOOKS.title;
+      descAuthor.textContent = "Author: " + BOOKS.author;
+      descText.textContent = BOOKS.discription || "No description available";
+
+      bookDesc.style.display = "flex";
+    });
+
+    newdiv.appendChild(icondiv);
     booksList.appendChild(newdiv);
   }
-  addToClass(`tiview`,`<i class="ri-timeline-view"></i>`);
 });
+closeBookDesc.addEventListener("click", () => {
+  bookDesc.style.display = "none";
+});
+
 
 const Remove = document.getElementById("remove");
 

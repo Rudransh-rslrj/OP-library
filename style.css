@@ -180,3 +180,30 @@ input, textarea {
     align-items: center;
     justify-content: center;
 }
+
+#bookDesc{
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%; /* Cover entire screen */
+    background: rgba(0, 0, 0, 0.5); /* Dark overlay */
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+.bookDesc-content {
+    background: white;
+    color: black;
+    padding: 20px;
+    width: 400px; /* Set a fixed smaller width */
+    border-radius: 10px;
+    text-align: center;
+    position: relative; /* For close button positioning */
+}
+#descText{
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
