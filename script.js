@@ -18,6 +18,19 @@ function deleteBookByTitle(title) {
   }
 }
 
+function displayBookByTitle(title) {
+  const index = myLibrary.findIndex(book => book.title === title);
+  if (index !== -1) {
+    const BOOKS = myLibrary[index];            
+
+    descTitle.textContent = BOOKS.title;
+    descAuthor.textContent = "Author: " + BOOKS.author;
+    descText.textContent = BOOKS.discription || "No description available";
+
+    bookDesc.style.display = "flex";
+  }
+}
+
 function addToClass(className, tobeadded) {
   document.querySelectorAll("." + className).forEach(el => {
     el.innerHTML += tobeadded;
@@ -28,7 +41,6 @@ const openPopupBtn = document.getElementById("openPopup");
 const closePopupBtn = document.getElementById("closePopup");
 const popup = document.getElementById("popup");
 const submitBookBtn = document.getElementById("submitBook");
-
 
 openPopupBtn.addEventListener("click", () => {
   popup.style.display = "flex";
@@ -49,12 +61,9 @@ openPopupBtn.addEventListener("click", () => {
   };
 });
 
-
 closePopupBtn.addEventListener("click", () => {
   popup.style.display = "none";
 });
-
-
 
 const AvailableBooks = document.getElementById("availableBooks");
 const booksList = document.getElementById("Bookslist");
@@ -65,7 +74,6 @@ const closeBookDesc = document.getElementById("closeBookDesc");
 const descTitle = document.getElementById("descTitle");
 const descAuthor = document.getElementById("descAuthor");
 const descText = document.getElementById("descText");
-
 
 AvailableBooks.addEventListener("click", () => {
   booksList.querySelectorAll(".bookcontainer").forEach(el => el.remove());
@@ -82,22 +90,17 @@ AvailableBooks.addEventListener("click", () => {
 
     icondiv.querySelector(".desc-icon").addEventListener("click", (e) => {
       e.stopPropagation();
-
-      descTitle.textContent = BOOKS.title;
-      descAuthor.textContent = "Author: " + BOOKS.author;
-      descText.textContent = BOOKS.discription || "No description available";
-
-      bookDesc.style.display = "flex";
+      displayBookByTitle(BOOKS.title);          
     });
 
     newdiv.appendChild(icondiv);
     booksList.appendChild(newdiv);
   }
 });
+
 closeBookDesc.addEventListener("click", () => {
   bookDesc.style.display = "none";
 });
-
 
 const Remove = document.getElementById("remove");
 
@@ -109,11 +112,10 @@ Remove.addEventListener("click", () => {
 
     icon.addEventListener("click", () => {
       deleteBookByTitle(el.parentElement.myData.title);
-      AvailableBooks.click(); // refresh the list instead of Remove.click()
+      AvailableBooks.click();
     });
   });
 });
-
 
 const Edit = document.getElementById("editButton");
 
@@ -127,16 +129,13 @@ Edit.addEventListener("click", () => {
     icon.addEventListener("click", () => {
       const b = e1.parentElement.myData;
 
-      // Open popup
       popup.style.display = "flex";
       document.getElementById("write").textContent = "Edit The Book";
 
-      // Pre-fill form with existing values
       document.getElementById("bookName").value = b.title;
       document.getElementById("writerName").value = b.author;
       document.getElementById("description").value = b.discription;
 
-      // Update book on submit
       submitBookBtn.onclick = () => {
         b.title = document.getElementById("bookName").value;
         b.author = document.getElementById("writerName").value;
@@ -146,8 +145,14 @@ Edit.addEventListener("click", () => {
         document.getElementById("bookName").value = "";
         document.getElementById("writerName").value = "";
         document.getElementById("description").value = "";
-        AvailableBooks.click(); // refresh list
+        AvailableBooks.click();
       };
     });
   });
+});
+
+const Search = document.getElementById("search");      
+Search.addEventListener("click", () => {
+  let title = document.getElementById("searchbook").value; 
+  displayBookByTitle(title);
 });
