@@ -19,14 +19,11 @@ function deleteBookByTitle(title) {
 }
 
 function displayBookByTitle(title) {
-  const index = myLibrary.findIndex(book => book.title === title);
-  if (index !== -1) {
-    const BOOKS = myLibrary[index];            
-
+  const BOOKS = myLibrary.find(book => book.title === title); 
+  if (BOOKS) {
     descTitle.textContent = BOOKS.title;
     descAuthor.textContent = "Author: " + BOOKS.author;
     descText.textContent = BOOKS.discription || "No description available";
-
     bookDesc.style.display = "flex";
   }
 }
@@ -36,6 +33,11 @@ function addToClass(className, tobeadded) {
     el.innerHTML += tobeadded;
   });
 }
+
+
+const bookNameInput = document.getElementById("bookName");
+const writerNameInput = document.getElementById("writerName");
+const descriptionInput = document.getElementById("description");
 
 const openPopupBtn = document.getElementById("openPopup");
 const closePopupBtn = document.getElementById("closePopup");
@@ -47,17 +49,17 @@ openPopupBtn.addEventListener("click", () => {
 
   submitBookBtn.onclick = () => {
     addBookToLibrary(
-      document.getElementById("bookName").value,
-      document.getElementById("writerName").value,
-      document.getElementById("description").value
+      bookNameInput.value,
+      writerNameInput.value,
+      descriptionInput.value
     );
 
-    document.getElementById("bookName").value = "";
-    document.getElementById("writerName").value = "";
-    document.getElementById("description").value = "";
+    bookNameInput.value = "";
+    writerNameInput.value = "";
+    descriptionInput.value = "";
 
     popup.style.display = "none";
-    AvailableBooks.click();
+    refreshBooks(); 
   };
 });
 
@@ -75,6 +77,11 @@ const descTitle = document.getElementById("descTitle");
 const descAuthor = document.getElementById("descAuthor");
 const descText = document.getElementById("descText");
 
+
+function refreshBooks() {
+  AvailableBooks.click();
+}
+
 AvailableBooks.addEventListener("click", () => {
   booksList.querySelectorAll(".bookcontainer").forEach(el => el.remove());
 
@@ -90,7 +97,7 @@ AvailableBooks.addEventListener("click", () => {
 
     icondiv.querySelector(".desc-icon").addEventListener("click", (e) => {
       e.stopPropagation();
-      displayBookByTitle(BOOKS.title);          
+      displayBookByTitle(BOOKS.title);
     });
 
     newdiv.appendChild(icondiv);
@@ -105,14 +112,14 @@ closeBookDesc.addEventListener("click", () => {
 const Remove = document.getElementById("remove");
 
 Remove.addEventListener("click", () => {
-  AvailableBooks.click();
+  refreshBooks(); 
   booksList.querySelectorAll(".tiview").forEach(el => {
     el.innerHTML = `<i class="ri-eraser-fill"></i>`;
     const icon = el.querySelector(".ri-eraser-fill");
 
     icon.addEventListener("click", () => {
       deleteBookByTitle(el.parentElement.myData.title);
-      AvailableBooks.click();
+      refreshBooks(); 
     });
   });
 });
@@ -120,7 +127,7 @@ Remove.addEventListener("click", () => {
 const Edit = document.getElementById("editButton");
 
 Edit.addEventListener("click", () => {
-  AvailableBooks.click();
+  refreshBooks(); 
 
   booksList.querySelectorAll(".tiview").forEach(e1 => {
     e1.innerHTML = `<i class="ri-edit-2-line"></i>`;
@@ -132,27 +139,28 @@ Edit.addEventListener("click", () => {
       popup.style.display = "flex";
       document.getElementById("write").textContent = "Edit The Book";
 
-      document.getElementById("bookName").value = b.title;
-      document.getElementById("writerName").value = b.author;
-      document.getElementById("description").value = b.discription;
+      bookNameInput.value = b.title;
+      writerNameInput.value = b.author;
+      descriptionInput.value = b.discription;
 
       submitBookBtn.onclick = () => {
-        b.title = document.getElementById("bookName").value;
-        b.author = document.getElementById("writerName").value;
-        b.discription = document.getElementById("description").value;
+        b.title = bookNameInput.value;
+        b.author = writerNameInput.value;
+        b.discription = descriptionInput.value;
 
         popup.style.display = "none";
-        document.getElementById("bookName").value = "";
-        document.getElementById("writerName").value = "";
-        document.getElementById("description").value = "";
-        AvailableBooks.click();
+        bookNameInput.value = "";
+        writerNameInput.value = "";
+        descriptionInput.value = "";
+        refreshBooks(); 
       };
     });
   });
 });
 
-const Search = document.getElementById("search");      
+const Search = document.getElementById("search");
 Search.addEventListener("click", () => {
-  let title = document.getElementById("searchbook").value; 
+  let title = document.getElementById("searchbook").value.trim(); 
   displayBookByTitle(title);
 });
+
